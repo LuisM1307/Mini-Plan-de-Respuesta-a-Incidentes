@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Incidentes Web — Guía para Participantes</title>
+    <meta name="description" content="Documento guía: tipos de incidentes web, pasos de detección, comunicación interna, contención/erradicación/recuperación y recomendaciones." />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <h1>Guía de Incidentes Web</h1>
+            <p class="tagline">Documento para participantes — Definición y pasos prácticos</p>
+        </div>
+        <nav class="top-nav" aria-label="navegación principal">
+            <a href="#tipos">Tipos</a>
+            <a href="#deteccion">Detección</a>
+            <a href="#comunicacion">Comunicación</a>
+            <a href="#contencion">Contención</a>
+            <a href="#recomendaciones">Recomendaciones</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <section class="intro card" id="introduccion" aria-labelledby="intro-title">
+            <h2 id="intro-title">Descripción</h2>
+            <p>
+                Cada participante elaborará un documento donde defina y explique con claridad:
+                los tipos de incidentes web, los pasos para su detección, el proceso de
+                comunicación interna, las acciones de contención/erradicación/recuperación
+                y las recomendaciones finales. Use este espacio como plantilla y guía.
+            </p>
+        </section>
+
+        <section class="card" id="tipos" aria-labelledby="tipos-title">
+            <h2 id="tipos-title">Tipos de incidentes web</h2>
+            <ul>
+                <li><strong>Inyección a base de datos (SQLi):</strong> manipulación de consultas mediante entradas no sanitizadas.</li>
+                <li><strong>XSS (Cross-Site Scripting):</strong> ejecución de scripts en el navegador por entradas no escapadas.</li>
+                <li><strong>RCE / Código remoto:</strong> vulnerabilidades que permiten ejecutar código en el servidor.</li>
+                <li><strong>Fuga de datos / Exposición de información:</strong> accesos no autorizados a datos sensibles.</li>
+                <li><strong>Compromiso de credenciales / Brute force:</strong> acceso por credenciales robadas o adivinadas.</li>
+                <li><strong>Denegación de servicio (DoS / DDoS):</strong> interrupción del servicio por tráfico malicioso.</li>
+                <li><strong>Man-in-the-Middle / Phishing:</strong> interceptación o engaño para robar información.</li>
+            </ul>
+        </section>
+
+        <section class="card" id="deteccion" aria-labelledby="deteccion-title">
+            <h2 id="deteccion-title">Pasos de detección</h2>
+            <ol>
+                <li><strong>Monitorización continua:</strong> revisar logs, alertas WAF, IDS/IPS y analítica de tráfico.</li>
+                <li><strong>Correlación de eventos:</strong> relacionar alertas para detectar patrones anómalos.</li>
+                <li><strong>Validación manual:</strong> revisar peticiones sospechosas, headers, payloads y respuestas.</li>
+                <li><strong>Herramientas forenses:</strong> capturas de red (PCAP), volcado de logs y snapshots de sistemas afectados.</li>
+                <li><strong>Clasificación del incidente:</strong> determinar severidad, alcance (número de hosts / usuarios) y sistemas impactados.</li>
+            </ol>
+            <p class="note">Registro obligatorio: documenta fecha, hora, indicadores de compromiso (IoC) y evidence (ej.: logs, capturas).</p>
+        </section>
+
+        <section class="card" id="comunicacion" aria-labelledby="comunicacion-title">
+            <h2 id="comunicacion-title">Comunicación interna</h2>
+            <ul>
+                <li><strong>Notificación inmediata:</strong> alertar al equipo de respuesta (CSIRT/Equipo de Seguridad) y al responsable directo.</li>
+                <li><strong>Niveles de difusión:</strong>
+                    <ul>
+                        <li><em>Nivel 1:</em> Sólo equipo técnico (investigación en curso).</li>
+                        <li><em>Nivel 2:</em> Dirección y TI (impacto y mitigación inicial).</li>
+                        <li><em>Nivel 3:</em> Comunicación amplia (si hay impacto en usuarios/clientes o requisitos regulatorios).</li>
+                    </ul>
+                </li>
+                <li><strong>Plantillas de comunicación:</strong> usar mensajes predefinidos para notificaciones internas y externas para evitar errores y filtraciones.</li>
+                <li><strong>Canales seguros:</strong> emplear canales cifrados o internos (ej.: ticketing, Slack con control, correo corporativo) — evitar comunicación en público.</li>
+                <li><strong>Registro de decisiones:</strong> documentar quién ordenó qué acciones y a qué hora.</li>
+            </ul>
+        </section>
+
+        <section class="card" id="contencion" aria-labelledby="contencion-title">
+            <h2 id="contencion-title">Contención, erradicación y recuperación</h2>
+
+            <h3>Contención</h3>
+            <ul>
+                <li>Aislar sistemas afectados (segmentación, bloquear IPs maliciosas, deshabilitar cuentas comprometidas).</li>
+                <li>Aplicar reglas temporales en WAF/IDS para bloquear vectores activos.</li>
+                <li>Preservar evidencia: no apagar equipos críticos sin antes tomar snapshots y copias de logs.</li>
+            </ul>
+
+            <h3>Erradicación</h3>
+            <ul>
+                <li>Eliminar persistencias (backdoors, cuentas, tareas programadas maliciosas).</li>
+                <li>Corregir vulnerabilidades raíz: parches, configuración segura y validación de inputs.</li>
+                <li>Cambiar credenciales y rotar secretos afectos (API keys, tokens).</li>
+            </ul>
+
+            <h3>Recuperación</h3>
+            <ul>
+                <li>Restaurar servicios desde backups verificados.</li>
+                <li>Monitorizar estrechamente tras la reapertura (alertas elevadas durante periodo de observación).</li>
+                <li>Revisar e incrementar medidas preventivas antes de declarar sistema totalmente operativo.</li>
+            </ul>
+
+            <p class="note">Prueba final: realizar un test de integridad y una revisión forense mínima antes de volver a producción completa.</p>
+        </section>
+
+        <section class="card" id="recomendaciones" aria-labelledby="recomendaciones-title">
+            <h2 id="recomendaciones-title">Recomendaciones finales</h2>
+            <ul>
+                <li>Implementar políticas de validación y saneamiento tanto en cliente como en servidor.</li>
+                <li>Uso obligatorio de HTTPS, flags seguros en cookies (HttpOnly, Secure, SameSite).</li>
+                <li>Autenticación fuerte y gestión de sesiones: expiración, regeneración de ID y monitoreo de sesiones concurrentes.</li>
+                <li>Backups regulares y procedimientos de recuperación probados.</li>
+                <li>Capacitación periódica del personal en detección de phishing y buenas prácticas.</li>
+                <li>Ejecutar auditorías y tests de penetración periódicos (pentests y revisiones de código).</li>
+                <li>Mantener playbooks y plantillas de comunicación y respuesta revisadas y accesibles.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>Plantilla para trabajo de participantes — Seguridad Web © <span id="year"></span></p>
+            <small>Usa este documento como base y amplíalo con evidencia y procedimientos específicos de tu organización.</small>
+        </div>
+    </footer>
+
+    <script>
+        // Pequeño script para año y accesibilidad simple
+        document.getElementById('year').textContent = new Date().getFullYear();
+        // Mejor foco visual para navegación por teclado
+        (function(){
+            const links = document.querySelectorAll('.top-nav a');
+            links.forEach(a => a.addEventListener('focus', () => a.classList.add('focus')));
+            links.forEach(a => a.addEventListener('blur', () => a.classList.remove('focus')));
+        })();
+    </script>
+</body>
+</html>
